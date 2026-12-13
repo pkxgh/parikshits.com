@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "snowflake-cortex-basics",
+    "title": "Snowflake Cortex: A Beginner's Guide to AI Inside Your Data Cloud",
+    "date": "2026-12-13",
+    "summary": "What Snowflake Cortex is, the features that matter (AI Functions, Cortex Search, Cortex Analyst and Agents), and practical use cases you can try with plain SQL.",
+    "tags": [
+      "Snowflake",
+      "AI",
+      "Data Engineering"
+    ],
+    "readingTime": 6,
+    "cover": "",
+    "draft": false
+  },
+  {
+    "slug": "_template",
+    "title": "Post Title Goes Here",
+    "date": "2026-12-13",
+    "summary": "One or two sentences that tell readers what they will learn. This appears on the blog landing page.",
+    "tags": [
+      "Data Engineering",
+      "dbt"
+    ],
+    "readingTime": 4,
+    "cover": "",
+    "draft": true
+  }
+]

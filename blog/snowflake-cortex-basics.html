@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+        <!-- EDIT: title, description, and the social-preview tags -->
+        <title>Snowflake Cortex: A Beginner's Guide | Parikshit</title>
+        <meta name="description" content="What Snowflake Cortex is, its main features (AI Functions, Cortex Search, Cortex Analyst and Agents), and practical use cases with SQL examples." />
+        <meta name="author" content="Parikshit Shinge" />
+        <meta property="og:title" content="Snowflake Cortex: A Beginner's Guide to AI Inside Your Data Cloud" />
+        <meta property="og:description" content="What Snowflake Cortex is, its main features (AI Functions, Cortex Search, Cortex Analyst and Agents), and practical use cases with SQL examples." />
+        <meta property="og:type" content="article" />
+        <meta property="og:image" content="https://parikshits.com/assets/my-pic.jpg" />
+        <meta property="article:published_time" content="2026-12-13" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <!-- /EDIT -->
+
+        <link rel="icon" type="image/svg+xml" href="../assets/p.svg" />
+        <link href="../css/styles.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css">
+        <link href="../css/blog.css" rel="stylesheet" />
+
+        <!-- Google Tag Manager -->
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-KLQW4TXT');</script>
+        <!-- End Google Tag Manager -->
+    </head>
+    <body class="d-flex flex-column min-vh-100">
+
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KLQW4TXT"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+        <div class="reading-progress" aria-hidden="true"></div>
+
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html">P.</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="/blog/">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#contactModal">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Contact modal (same as home page) -->
+        <div class="modal fade" tabindex="-1" id="contactModal">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Contact</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>My email: <a href="mailto:shinge.parikshit@gmail.com">shinge.parikshit@gmail.com</a></p>
+                <p>Visit "Connect with Me" section on the <a href="/">home page</a> for social links :)</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="navigator.clipboard.writeText('shinge.parikshit@gmail.com');">Copy email</button>
+            </div>
+            </div>
+        </div>
+        </div>
+
+        <main class="container mt-4 mb-5 flex-grow-1">
+            <!-- EDIT: data-slug must match the file name and the slug in json/blogs.json -->
+            <article class="post-container" data-slug="snowflake-cortex-basics">
+
+                <a href="/blog/" class="back-link"><i class="bi bi-arrow-left me-1"></i>All posts</a>
+
+                <!-- ===================== EDIT: post header ===================== -->
+                <header class="post-header mt-4">
+                    <div class="mb-3">
+                        <span class="post-tag">Snowflake</span>
+                        <span class="post-tag">AI</span>
+                        <span class="post-tag">Data Engineering</span>
+                    </div>
+                    <h1 class="fw-bolder mb-3">Snowflake Cortex: A Beginner's Guide to AI Inside Your Data Cloud</h1>
+                    <p class="lead mb-4">What Cortex is, the features that matter, and real use cases you can try with plain SQL.</p>
+                    <div class="post-author">
+                        <img src="../assets/my-pic.jpg" alt="Parikshit Shinge" />
+                        <div>
+                            <div class="fw-semibold">Parikshit Shinge</div>
+                            <div class="post-meta">
+                                <time datetime="2026-12-13">13 Dec 2026</time><span class="dot">·</span><span id="reading-time"></span>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+                <!-- ===================== /EDIT ===================== -->
+
+                <!-- Table of contents: filled automatically when the post has 3+ h2 sections -->
+                <nav class="post-toc" id="post-toc" hidden></nav>
+
+                <!-- ===================== POST CONTENT ===================== -->
+                <div class="post-body mt-4">
+
+                    <p>If your data already lives in Snowflake, you don't need to move it anywhere to use AI on it. That is the whole idea behind <strong>Snowflake Cortex</strong>: large language models (LLMs) and AI services that run inside Snowflake, which you can call with plain SQL.</p>
+                    <p>In this post I'll cover what Cortex is, the main features, and a few practical use cases with SQL you can try yourself.</p>
+
+                    <h2>What is Snowflake Cortex?</h2>
+                    <p>Snowflake Cortex is Snowflake's managed AI layer. It gives you access to LLMs from providers such as Anthropic, Meta, Mistral and OpenAI, plus ready-made AI services for search, text-to-SQL and agents, all running inside Snowflake's security boundary.</p>
+                    <p>A few things make it different from calling an external AI API:</p>
+                    <ul>
+                        <li><strong>Your data stays in Snowflake.</strong> You don't export tables to another service or manage API keys for one.</li>
+                        <li><strong>It's just SQL.</strong> If you can write a <code>SELECT</code>, you can use an LLM. AI calls fit into views, dbt models, tasks and dynamic tables like any other function.</li>
+                        <li><strong>Governance comes with it.</strong> Your existing roles, masking policies and access controls still apply, and access to Cortex itself can be controlled with privileges.</li>
+                        <li><strong>Serverless and pay-per-use.</strong> There is no GPU infrastructure to manage. You're billed based on the tokens processed.</li>
+                    </ul>
+
+                    <div class="callout callout-info">
+                        <div class="callout-title"><i class="bi bi-info-circle me-1"></i>In one line</div>
+                        <p>Cortex lets data teams bring AI to the data, instead of bringing data to the AI.</p>
+                    </div>
+
+                    <h2>The main features</h2>
+                    <p>Cortex has grown into a family of features. I find it easiest to think of them in four groups.</p>
+
+                    <h3>1. Cortex AI Functions</h3>
+                    <p>These are SQL functions that run an LLM on each row (or a group of rows) of your data. Here are the ones you'll likely use most:</p>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr><th>Function</th><th>What it does</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>AI_COMPLETE</code></td><td>General-purpose prompt to an LLM of your choice. The Swiss Army knife.</td></tr>
+                                <tr><td><code>AI_CLASSIFY</code></td><td>Puts text (or images) into categories you define.</td></tr>
+                                <tr><td><code>AI_FILTER</code></td><td>Returns true/false for a natural-language condition, so you can use it in <code>WHERE</code> or <code>JOIN</code>.</td></tr>
+                                <tr><td><code>AI_SENTIMENT</code></td><td>Detects sentiment, overall or for specific aspects you name.</td></tr>
+                                <tr><td><code>AI_EXTRACT</code></td><td>Pulls specific fields out of text or documents (e.g. invoice number, total amount).</td></tr>
+                                <tr><td><code>AI_PARSE_DOCUMENT</code></td><td>Reads text and layout from PDFs and other documents on a stage.</td></tr>
+                                <tr><td><code>AI_AGG</code> / <code>AI_SUMMARIZE_AGG</code></td><td>Aggregate functions that summarise or answer a question across many rows.</td></tr>
+                                <tr><td><code>AI_TRANSLATE</code></td><td>Translates text between languages.</td></tr>
+                                <tr><td><code>AI_EMBED</code> / <code>AI_SIMILARITY</code></td><td>Create vector embeddings and compare how similar two pieces of text are.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>You may also see older functions like <code>SNOWFLAKE.CORTEX.COMPLETE</code> or <code>SNOWFLAKE.CORTEX.SENTIMENT</code>. They still work, but the newer <code>AI_*</code> functions are the recommended versions.</p>
+
+                    <h3>2. Cortex Search</h3>
+                    <p>Cortex Search is a managed search service over your text data. It combines vector (semantic) search with keyword search, then reranks the results. You point it at a table of text, such as support articles, policies or product docs, and Snowflake handles the embeddings, indexing and refreshes. It's the building block for <em>retrieval-augmented generation</em> (RAG), the "chat with your documents" kind of app.</p>
+
+                    <h3>3. Cortex Analyst</h3>
+                    <p>Cortex Analyst turns business questions into SQL. You describe your data once in a <strong>semantic model</strong> (or semantic view): which tables matter, what "revenue" or "active customer" means, how tables join. Then business users can ask questions like <em>"What was revenue by region last quarter?"</em> and get back accurate SQL and results. The semantic layer is what makes it reliable, rather than letting an LLM guess at your schema.</p>
+
+                    <h3>4. Cortex Agents and Snowflake Intelligence</h3>
+                    <p>Cortex Agents bring these pieces together. An agent plans how to answer a question, decides which tools to use (Cortex Analyst for structured data, Cortex Search for documents), runs them, and combines the results into one answer. <strong>Snowflake Intelligence</strong> is the chat interface built on top of agents, so business users can talk to their data directly.</p>
+
+                    <h2>Getting started: a few quick queries</h2>
+                    <p>Let's say you have a <code>product_reviews</code> table with a <code>review_text</code> column. Here's how far you can get with just SQL.</p>
+
+                    <p><strong>Classify every review into a topic:</strong></p>
+<pre><code class="language-sql">select
+    review_id,
+    review_text,
+    ai_classify(
+        review_text,
+        ['delivery', 'product quality', 'pricing', 'customer service']
+    ):labels[0]::string as topic
+from product_reviews;</code></pre>
+
+                    <p><strong>Filter with a plain-English condition:</strong></p>
+<pre><code class="language-sql">select review_id, review_text
+from product_reviews
+where ai_filter(
+    prompt('Is the customer asking for a refund? {0}', review_text)
+);</code></pre>
+
+                    <p><strong>Summarise thousands of rows into one answer:</strong></p>
+<pre><code class="language-sql">select
+    product_id,
+    ai_agg(review_text, 'What are the top 3 complaints customers mention?') as top_complaints
+from product_reviews
+group by product_id;</code></pre>
+
+                    <p><strong>Ask an LLM anything with <code>AI_COMPLETE</code>:</strong></p>
+<pre><code class="language-sql">select
+    ticket_id,
+    ai_complete(
+        'llama3.3-70b',
+        'Write a short, polite reply to this support ticket: ' || ticket_text
+    ) as draft_reply
+from support_tickets
+limit 10;</code></pre>
+
+                    <div class="callout callout-tip">
+                        <div class="callout-title"><i class="bi bi-lightbulb me-1"></i>Tip</div>
+                        <p>Always test on a small sample first (<code>LIMIT 10</code>). AI functions run on every row, so a query over millions of rows means millions of LLM calls, and the bill grows to match.</p>
+                    </div>
+
+                    <h2>Use cases</h2>
+
+                    <h3>Customer feedback analysis</h3>
+                    <p>Reviews, survey responses and NPS comments are a goldmine that usually sits unread. With <code>AI_SENTIMENT</code>, <code>AI_CLASSIFY</code> and <code>AI_AGG</code>, you can turn free text into structured columns (sentiment, topic, key complaint) and put them straight on a Tableau or Power BI dashboard next to your sales numbers.</p>
+
+                    <h3>Support ticket triage</h3>
+                    <p>Classify incoming tickets by category and urgency, extract the order number or product mentioned, and route them to the right team, all inside a scheduled task or dynamic table. <code>AI_COMPLETE</code> can even draft a first reply for the agent to review.</p>
+
+                    <h3>Document processing</h3>
+                    <p>Invoices, contracts and forms land on a stage as PDFs. <code>AI_PARSE_DOCUMENT</code> reads them and <code>AI_EXTRACT</code> pulls out fields like vendor, date and total into a table. This replaces a lot of manual data entry or separate OCR tools.</p>
+<pre><code class="language-sql">select
+    ai_extract(
+        file => to_file('@invoices_stage', 'invoice_0042.pdf'),
+        responseFormat => {
+            'vendor': 'What is the vendor name?',
+            'invoice_date': 'What is the invoice date?',
+            'total': 'What is the total amount due?'
+        }
+    ) as invoice_fields;</code></pre>
+
+                    <h3>Chat with your documents (RAG)</h3>
+                    <p>Load your internal docs, wikis or policies into a table, create a Cortex Search service on top, and build a Q&amp;A assistant (for example in Streamlit in Snowflake) that answers questions from your own content, with sources.</p>
+<pre><code class="language-sql">create cortex search service hr_policy_search
+    on chunk_text
+    attributes department
+    warehouse = compute_wh
+    target_lag = '1 day'
+    as (
+        select chunk_text, department, document_name
+        from hr_policy_chunks
+    );</code></pre>
+
+                    <h3>Self-service analytics</h3>
+                    <p>This is the one I find most exciting as a BI person. With a well-built semantic model, Cortex Analyst lets business users ask questions in plain English instead of waiting in the queue for an analyst to write SQL. Analysts can then spend their time on deeper work, not one-off "can you pull this number" requests.</p>
+
+                    <h3>Data enrichment in pipelines</h3>
+                    <p>For data engineers, Cortex is a new tool in the transformation toolkit. You can standardise messy free-text fields, categorise products, detect language or translate text right inside a dbt model, instead of writing endless <code>CASE WHEN</code> and regex rules.</p>
+
+                    <h2>Things to keep in mind</h2>
+                    <ul>
+                        <li><strong>Cost:</strong> billing is per token, for both input and output. Long prompts on big tables add up fast, so sample first and cache results in tables rather than recomputing.</li>
+                        <li><strong>Model and region availability:</strong> not every model is available in every Snowflake region. Check the docs, or enable cross-region inference if your account allows it.</li>
+                        <li><strong>Access:</strong> users need the <code>SNOWFLAKE.CORTEX_USER</code> database role (granted to <code>PUBLIC</code> by default), and admins can restrict which models are allowed.</li>
+                        <li><strong>Accuracy:</strong> LLM output isn't deterministic and can be wrong. Validate results on a sample before they feed a report or a business decision.</li>
+                        <li><strong>Feature status:</strong> some functions start in preview. Check whether a feature is generally available before relying on it in production.</li>
+                    </ul>
+
+                    <h2>Wrapping up</h2>
+                    <p>Snowflake Cortex makes AI feel like a normal part of the data stack. The AI functions handle row-level tasks like classifying, extracting and summarising. Cortex Search and Cortex Analyst cover documents and structured data, and Cortex Agents bring it all together for conversational apps.</p>
+                    <p>The best way to learn it is to pick one messy text column you already have, like reviews, tickets or comments, and run <code>AI_CLASSIFY</code> on ten rows. You'll quickly see where it fits in your own work.</p>
+                    <p>In future posts I plan to go deeper into building a RAG app with Cortex Search and setting up a semantic model for Cortex Analyst. Let me know on LinkedIn which one you'd like first!</p>
+
+                </div>
+                <!-- ===================== /POST CONTENT ===================== -->
+
+                <!-- Share -->
+                <div class="post-share border-top pt-4 mt-5">
+                    <span class="fw-semibold me-1">Share this post:</span>
+                    <a id="share-linkedin" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener"><i class="bi bi-linkedin me-1"></i>LinkedIn</a>
+                    <a id="share-x" class="btn btn-sm btn-outline-dark" target="_blank" rel="noopener"><i class="bi bi-twitter-x me-1"></i>X</a>
+                    <button id="share-copy" type="button" class="btn btn-sm btn-outline-secondary"><i class="bi bi-link-45deg me-1"></i>Copy link</button>
+                </div>
+
+                <!-- Author -->
+                <aside class="author-box mt-4">
+                    <img src="../assets/my-pic.jpg" alt="Parikshit Shinge" />
+                    <div>
+                        <div class="fw-bold mb-1">Parikshit Shinge</div>
+                        <p class="text-muted mb-2">Data Engineer &amp; Consultant in Singapore. I write about data engineering, analytics and building with AI.</p>
+                        <a href="https://www.linkedin.com/in/parikshitshinge/" target="_blank" rel="noopener" class="me-3 text-decoration-none"><i class="bi bi-linkedin"></i> LinkedIn</a>
+                        <a href="https://github.com/pkxgh" target="_blank" rel="noopener" class="me-3 text-decoration-none"><i class="bi bi-github"></i> GitHub</a>
+                        <a href="https://x.com/parikshit_sh" target="_blank" rel="noopener" class="text-decoration-none"><i class="bi bi-twitter-x"></i> X</a>
+                    </div>
+                </aside>
+
+                <!-- Previous / next (filled automatically from json/blogs.json) -->
+                <nav class="post-nav row g-3 mt-4" id="post-nav"></nav>
+            </article>
+        </main>
+
+        <footer class="py-4 bg-dark mt-auto">
+            <div class="container"><p class="m-0 text-center text-white">Copyright &copy; parikshits.com 2026</p></div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+        <script src="../js/post.js"></script>
+    </body>
+</html>

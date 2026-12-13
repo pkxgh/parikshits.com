@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  BLOG POST TEMPLATE
+  ============================================================================
+  To write a new post:
+    1. Copy this file to blog/<your-slug>.html   (e.g. blog/dbt-incremental-models.html)
+    2. Edit every spot marked  EDIT  below (head metadata + post header).
+    3. Replace the content inside <div class="post-body"> with your post.
+       The sample content shows every element you can use; delete what you don't need.
+    4. Add an entry to json/blogs.json with the same slug, title, date, summary and tags.
+       Set "draft": true while writing; preview the listing at /blog/?drafts
+
+  Images: put them in assets/blog/<your-slug>/ and reference them as
+          ../assets/blog/<your-slug>/image.png
+  ============================================================================
+-->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+        <!-- EDIT: title, description, and the social-preview tags -->
+        <title>Post Title Goes Here | Parikshit</title>
+        <meta name="description" content="One or two sentences that tell readers what they will learn." />
+        <meta name="author" content="Parikshit Shinge" />
+        <meta property="og:title" content="Post Title Goes Here" />
+        <meta property="og:description" content="One or two sentences that tell readers what they will learn." />
+        <meta property="og:type" content="article" />
+        <meta property="og:image" content="https://parikshits.com/assets/my-pic.jpg" />
+        <meta property="article:published_time" content="2026-12-13" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <!-- /EDIT -->
+
+        <link rel="icon" type="image/svg+xml" href="../assets/p.svg" />
+        <link href="../css/styles.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css">
+        <link href="../css/blog.css" rel="stylesheet" />
+
+        <!-- Google Tag Manager -->
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-KLQW4TXT');</script>
+        <!-- End Google Tag Manager -->
+    </head>
+    <body class="d-flex flex-column min-vh-100">
+
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KLQW4TXT"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+        <div class="reading-progress" aria-hidden="true"></div>
+
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html">P.</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="/blog/">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#contactModal">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Contact modal (same as home page) -->
+        <div class="modal fade" tabindex="-1" id="contactModal">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Contact</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>My email: <a href="mailto:shinge.parikshit@gmail.com">shinge.parikshit@gmail.com</a></p>
+                <p>Visit "Connect with Me" section on the <a href="/">home page</a> for social links :)</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="navigator.clipboard.writeText('shinge.parikshit@gmail.com');">Copy email</button>
+            </div>
+            </div>
+        </div>
+        </div>
+
+        <main class="container mt-4 mb-5 flex-grow-1">
+            <!-- EDIT: data-slug must match the file name and the slug in json/blogs.json -->
+            <article class="post-container" data-slug="_template">
+
+                <a href="/blog/" class="back-link"><i class="bi bi-arrow-left me-1"></i>All posts</a>
+
+                <!-- ===================== EDIT: post header ===================== -->
+                <header class="post-header mt-4">
+                    <div class="mb-3">
+                        <span class="post-tag">Data Engineering</span>
+                        <span class="post-tag">dbt</span>
+                    </div>
+                    <h1 class="fw-bolder mb-3">Post Title Goes Here</h1>
+                    <p class="lead mb-4">A short subtitle that expands on the title: what problem this post solves and for whom.</p>
+                    <div class="post-author">
+                        <img src="../assets/my-pic.jpg" alt="Parikshit Shinge" />
+                        <div>
+                            <div class="fw-semibold">Parikshit Shinge</div>
+                            <div class="post-meta">
+                                <time datetime="2026-12-13">13 Dec 2026</time><span class="dot">·</span><span id="reading-time"></span>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Optional cover image: delete this <figure> if you don't need one -->
+                <!--
+                <figure class="post-cover">
+                    <img src="../assets/blog/your-slug/cover.jpg" alt="Describe the image" />
+                </figure>
+                -->
+                <!-- ===================== /EDIT ===================== -->
+
+                <!-- Table of contents: filled automatically when the post has 3+ h2 sections -->
+                <nav class="post-toc" id="post-toc" hidden></nav>
+
+                <!-- ===================== POST CONTENT ===================== -->
+                <div class="post-body mt-4">
+
+                    <p>Start with a hook: the problem, a surprising number, or a short story. Keep the first paragraph to two or three sentences so readers know straight away why this post is worth their time.</p>
+
+                    <h2>Section heading</h2>
+                    <p>Body text is set at a comfortable size and line length for reading. You can use <strong>bold</strong>, <em>italics</em>, <a href="#">links</a>, and <code>inline_code</code> for table or column names like <code>fct_orders.order_id</code>.</p>
+                    <ul>
+                        <li>Bulleted lists for unordered points</li>
+                        <li>Keep each bullet short</li>
+                    </ul>
+                    <ol>
+                        <li>Numbered lists for steps</li>
+                        <li>That happen in order</li>
+                    </ol>
+
+                    <h2>Code examples</h2>
+                    <p>Wrap code in <code>&lt;pre&gt;&lt;code class="language-sql"&gt;</code>. Highlighting is automatic; change the language to <code>python</code>, <code>bash</code>, <code>yaml</code>, etc. Readers get a copy button on hover.</p>
+<pre><code class="language-sql">-- Escape &lt; and &gt; inside code blocks as &amp;lt; and &amp;gt;
+select
+    customer_id,
+    count(*)        as orders,
+    sum(amount)     as revenue
+from {{ ref('fct_orders') }}
+where order_date &gt;= dateadd(day, -30, current_date)
+group by 1
+order by revenue desc</code></pre>
+<pre><code class="language-python">import pandas as pd
+
+df = pd.read_csv("orders.csv")
+print(df.groupby("customer_id")["amount"].sum().nlargest(5))</code></pre>
+
+                    <h3>A sub-section</h3>
+                    <p>Use <code>&lt;h3&gt;</code> for sub-sections. Headings get link anchors automatically, and they appear in the table of contents.</p>
+
+                    <h2>Callouts, quotes and images</h2>
+                    <div class="callout callout-tip">
+                        <div class="callout-title"><i class="bi bi-lightbulb me-1"></i>Tip</div>
+                        <p>Use callouts for practical tips. Swap <code>callout-tip</code> for <code>callout-info</code> or <code>callout-warning</code>.</p>
+                    </div>
+                    <div class="callout callout-warning">
+                        <div class="callout-title"><i class="bi bi-exclamation-triangle me-1"></i>Watch out</div>
+                        <p>Gotchas and things that will bite in production.</p>
+                    </div>
+
+                    <blockquote>
+                        <p>Pull quotes work well for a key takeaway or a quote from someone else.</p>
+                    </blockquote>
+
+                    <figure>
+                        <img src="../assets/my-pic.jpg" alt="Describe what the image shows" style="max-width:240px;display:block;margin:0 auto;" />
+                        <figcaption>Figure 1: Captions go here. Remove the inline style for full-width images.</figcaption>
+                    </figure>
+
+                    <h2>Tables</h2>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr><th>Approach</th><th>Runtime</th><th>Cost</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Full refresh</td><td>42 min</td><td>$$$</td></tr>
+                                <tr><td>Incremental</td><td>3 min</td><td>$</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <hr />
+
+                    <h2>Wrapping up</h2>
+                    <p>End with the key takeaways and, if it fits, what you'll write about next or a question for readers.</p>
+
+                </div>
+                <!-- ===================== /POST CONTENT ===================== -->
+
+                <!-- Share -->
+                <div class="post-share border-top pt-4 mt-5">
+                    <span class="fw-semibold me-1">Share this post:</span>
+                    <a id="share-linkedin" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener"><i class="bi bi-linkedin me-1"></i>LinkedIn</a>
+                    <a id="share-x" class="btn btn-sm btn-outline-dark" target="_blank" rel="noopener"><i class="bi bi-twitter-x me-1"></i>X</a>
+                    <button id="share-copy" type="button" class="btn btn-sm btn-outline-secondary"><i class="bi bi-link-45deg me-1"></i>Copy link</button>
+                </div>
+
+                <!-- Author -->
+                <aside class="author-box mt-4">
+                    <img src="../assets/my-pic.jpg" alt="Parikshit Shinge" />
+                    <div>
+                        <div class="fw-bold mb-1">Parikshit Shinge</div>
+                        <p class="text-muted mb-2">Data Engineer &amp; Consultant in Singapore. I write about data engineering, analytics and building with AI.</p>
+                        <a href="https://www.linkedin.com/in/parikshitshinge/" target="_blank" rel="noopener" class="me-3 text-decoration-none"><i class="bi bi-linkedin"></i> LinkedIn</a>
+                        <a href="https://github.com/pkxgh" target="_blank" rel="noopener" class="me-3 text-decoration-none"><i class="bi bi-github"></i> GitHub</a>
+                        <a href="https://x.com/parikshit_sh" target="_blank" rel="noopener" class="text-decoration-none"><i class="bi bi-twitter-x"></i> X</a>
+                    </div>
+                </aside>
+
+                <!-- Previous / next (filled automatically from json/blogs.json) -->
+                <nav class="post-nav row g-3 mt-4" id="post-nav"></nav>
+            </article>
+        </main>
+
+        <footer class="py-4 bg-dark mt-auto">
+            <div class="container"><p class="m-0 text-center text-white">Copyright &copy; parikshits.com 2026</p></div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+        <script src="../js/post.js"></script>
+    </body>
+</html>
